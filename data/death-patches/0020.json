@@ -1,0 +1,46 @@
+{
+  "seq": 20,
+  "published": "2026-12-06T14:37:25Z",
+  "updates": [
+    {
+      "slug": "Gerald_R._Molen",
+      "death_date": "2026-11-23"
+    },
+    {
+      "slug": "Ignacio_Ortiz",
+      "death_date": "2017-00-00"
+    },
+    {
+      "slug": "La_Monte_Young",
+      "death_date": "2026-12-04"
+    },
+    {
+      "slug": "Maceo_Parker",
+      "death_date": "2026-12-01"
+    },
+    {
+      "slug": "Madeleine_Berthod",
+      "death_date": "2026-11-30"
+    },
+    {
+      "slug": "Math\u00e9_Alt\u00e9ry",
+      "death_date": "2025-11-08"
+    },
+    {
+      "slug": "Michael_Caine",
+      "death_date": "2026-12-01"
+    },
+    {
+      "slug": "Mitsuo_Tsukahara",
+      "death_date": "2026-12-01"
+    },
+    {
+      "slug": "Ralph_Siegel",
+      "death_date": "2026-12-04"
+    },
+    {
+      "slug": "Warren_Buffett",
+      "death_date": "2026-12-01"
+    }
+  ]
+}

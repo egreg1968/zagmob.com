@@ -95,6 +95,11 @@
       "seq": 19,
       "file": "0019.json",
       "published": "2026-11-29"
+    },
+    {
+      "seq": 20,
+      "file": "0020.json",
+      "published": "2026-12-06"
     }
   ]
 }
