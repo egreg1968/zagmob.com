@@ -291,6 +291,8 @@ function buildMap(){
   townsG=mk('g',{opacity:0},svg);trailsG=mk('g',null,svg);pinsG=mk('g',null,svg);labelG=mk('g',null,svg);vehG=mk('g',null,svg);fxG=mk('g',null,svg);
 }
 function applyCam(){
+  var US=uiScale();
+  stick.forEach(function(it){if(it.veh)it.s=0.95*US;else if(it.parent===labelG&&!it.fixedS)it.s=US;});
   var W=mapW(),H=mapH(),h=cam.w*H/W;K=cam.w/W;
   svg.setAttribute('viewBox',(cam.cx-cam.w/2)+' '+(cam.cy-h/2)+' '+cam.w+' '+h);
   townsG.setAttribute('opacity',cam.w<22?1:cam.w<40?(40-cam.w)/18:0);
@@ -306,13 +308,14 @@ function applyCam(){
   });
   stick.forEach(setT);
 }
+function uiScale(){var w=window.innerWidth||document.documentElement.clientWidth||1024;var t=(w-360)/(1100-360);t=Math.max(0,Math.min(1,t));return 0.6+0.4*t;}
 function setT(it){it.g.setAttribute('transform','translate('+(it.x+(it.ox||0)*K)+' '+(it.y+(it.oy||0)*K)+') scale('+(K*(it.s||1))+')');}
 function separate(){
   var vs=stick.filter(function(it){return it.veh;});
   vs.forEach(function(it){it.ox=it.baseOx||0;});
   for(var i=0;i<vs.length;i++)for(var j=i+1;j<vs.length;j++){
     var dx=(vs[j].x-vs[i].x)/K,dy=(vs[j].y-vs[i].y)/K;
-    if(Math.abs(dx)<100&&Math.abs(dy)<46){var push=(100-Math.abs(dx))/2,sg=dx<0?-1:1;vs[i].ox=(vs[i].ox||0)-sg*push;vs[j].ox=(vs[j].ox||0)+sg*push;}
+    var SEP=100*uiScale(),SEPY=46*uiScale();if(Math.abs(dx)<SEP&&Math.abs(dy)<SEPY){var push=(SEP-Math.abs(dx))/2,sg=dx<0?-1:1;vs[i].ox=(vs[i].ox||0)-sg*push;vs[j].ox=(vs[j].ox||0)+sg*push;}
   }
 }
 function fitCam(pts,single){
@@ -371,7 +374,7 @@ function placeUnits(us){
   us.forEach(function(u){
     var grp=bySpot[key(u.stop)],n=grp.length,ix=grp.indexOf(u),p=PS(u.stop);
     var it=makeVeh(u,p[0],p[1]);
-    if(n>1){it.baseOx=(ix-(n-1)/2)*96;}
+    if(n>1){it.baseOx=(ix-(n-1)/2)*96*uiScale();}
   });
 }
 function renderState(g){
@@ -548,7 +551,7 @@ async function runStep(g){
       if(parts.length<2)return;
       item.g.remove();stick.splice(stick.indexOf(item),1);
       var vis=parts.filter(function(pu){return follow==='both'||pu.riders.indexOf(follow)>=0;});
-      vis.forEach(function(pu,k){var nv=makeVeh(pu,item.x,item.y,{pop:true});if(vis.length>1){nv.baseOx=(k-(vis.length-1)/2)*96;}});
+      vis.forEach(function(pu,k){var nv=makeVeh(pu,item.x,item.y,{pop:true});if(vis.length>1){nv.baseOx=(k-(vis.length-1)/2)*96*uiScale();}});
       applyCam();
     });
   }
