@@ -1,0 +1,34 @@
+{
+  "seq": 22,
+  "published": "2026-12-20T14:41:17Z",
+  "updates": [
+    {
+      "slug": "Genevi\u00e8ve_Bujold",
+      "death_date": "2026-12-18"
+    },
+    {
+      "slug": "Lee_Majors",
+      "death_date": "2026-12-12"
+    },
+    {
+      "slug": "M\u00e1rta_M\u00e9sz\u00e1ros",
+      "death_date": "2026-12-18"
+    },
+    {
+      "slug": "Pam_Kilborn",
+      "death_date": "2026-12-19"
+    },
+    {
+      "slug": "Pasqual_Maragall",
+      "death_date": "2026-12-13"
+    },
+    {
+      "slug": "Paul_Martin",
+      "death_date": "2026-12-13"
+    },
+    {
+      "slug": "Raoni_Metuktire",
+      "death_date": "2026-12-14"
+    }
+  ]
+}
